@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REAL OR AI? — 실시간 A/B 테스트 대시보드</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Noto+Sans+KR:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: #FFF; color: #0A0A0A; padding: 28px 20px 60px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #0A0A0A; padding-bottom: 14px; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 24px; font-weight: 900; }
+    button { padding: 9px 14px; border: 1.5px solid #0A0A0A; background: #0A0A0A; color: #B6F500; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+    button.ghost { background: #FFF; color: #0A0A0A; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .kpi { border: 1.5px solid #0A0A0A; padding: 16px; }
+    .kpi.lime { background: #B6F500; }
+    .kpi .lbl { font-size: 11.5px; font-weight: 800; color: #52525B; }
+    .kpi.lime .lbl { color: #0A0A0A; }
+    .kpi .val { font-family: 'Montserrat', sans-serif; font-size: 30px; font-weight: 900; margin-top: 4px; }
+    .kpi .sub { font-size: 12px; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; border: 1.5px solid #0A0A0A; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #E4E4E7; font-size: 13px; }
+    th { background: #0A0A0A; color: #FFF; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>REAL OR AI? — 실시간 AI 모델 신뢰도 A/B 대시보드</h1>
+        <div style="font-size:13px;color:#71717A;margin-top:4px;">Supabase <code>ai_model_events</code> 실시간 집계 (판별 정확도 · AI 표기 효과 · 소재별 상호작용)</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="ghost" onclick="loadData()">🔄 새로고침</button>
+        <button onclick="downloadCSV()">⬇️ CSV 내보내기</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <h3 style="font-size:15.5px;font-weight:900;margin-bottom:8px;">① Part 1: 소재별 인간 vs AI 판별 정확도</h3>
+    <table>
+      <thead><tr><th>구분</th><th>총 응답(건)</th><th>정답률 (%)</th><th>오인률 (AI를 사람으로 착각 등)</th></tr></thead>
+      <tbody id="quizBody"></tbody>
+    </table>
+
+    <h3 style="font-size:15.5px;font-weight:900;margin-bottom:8px;">② Part 2 (핵심 A/B): AI 모델 표기 여부에 따른 구매 의향 &amp; 원단 의심률</h3>
+    <table>
+      <thead><tr><th>소재군 / 조건</th><th>A안 (AI 미표기) 구매 신뢰</th><th>B안 (AI 투명 표기) 구매 신뢰</th><th>B안 원단 의심률 변화</th></tr></thead>
+      <tbody id="abBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://btufyhnkidxrkfddhkxr.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_lIyzkmnmdsTiq2v6O_bxQA_kDnrvZqx";
+    let rows = [];
+
+    const pct = (n, d) => d > 0 ? (n / d * 100) : 0;
+
+    async function loadData() {
+      const resp = await fetch(`${SUPABASE_URL}/rest/v1/ai_model_events?select=*&limit=10000`, {
+        headers: { "apikey": SUPABASE_ANON_KEY }
+      });
+      const all = await resp.json();
+      rows = Array.isArray(all) ? all.filter(r => !String(r.session_id || "").startsWith("__test_")) : [];
+      render();
+    }
+
+    function render() {
+      const uniq = (fn) => new Set(rows.filter(fn).map(r => r.session_id)).size;
+      const totalUsers = uniq(r => r.stage === "landing");
+      const doneUsers = uniq(r => r.stage === "result");
+      const quiz = rows.filter(r => r.stage === "quiz_guess");
+      const ab = rows.filter(r => r.stage === "ab_eval");
+      const abA = ab.filter(r => r.variant === "A");
+      const abB = ab.filter(r => r.variant === "B");
+
+      const quizAcc = pct(quiz.filter(r => r.is_correct).length, quiz.length);
+      const buyA = pct(abA.filter(r => r.choice === "buy_trust").length, abA.length);
+      const buyB = pct(abB.filter(r => r.choice === "buy_trust").length, abB.length);
+      const doubtA = pct(abA.filter(r => r.choice === "fabric_doubt").length, abA.length);
+      const doubtB = pct(abB.filter(r => r.choice === "fabric_doubt").length, abB.length);
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi"><div class="lbl">총 참여자 (완료율)</div><div class="val">${totalUsers}명</div><div class="sub">최종 완료 ${doneUsers}명 (${pct(doneUsers, totalUsers).toFixed(1)}%)</div></div>
+        <div class="kpi lime"><div class="lbl">Part 1 평균 AI 판별 정확도</div><div class="val">${quizAcc.toFixed(1)}%</div><div class="sub">총 ${quiz.length}건 판별 응답</div></div>
+        <div class="kpi"><div class="lbl">A/B 구매 신뢰율 (A vs B)</div><div class="val">${buyB.toFixed(1)}%</div><div class="sub">A안 ${buyA.toFixed(1)}% vs B안 ${buyB.toFixed(1)}% (${(buyB - buyA).toFixed(1)}%p)</div></div>
+        <div class="kpi"><div class="lbl">원단 의심률 (A vs B)</div><div class="val">${doubtB.toFixed(1)}%</div><div class="sub">A안 ${doubtA.toFixed(1)}% → B안 ${doubtB.toFixed(1)}% (${(doubtB - doubtA).toFixed(1)}%p)</div></div>
+      `;
+
+      const qGroups = [
+        ["전체 (4장 통합)", quiz],
+        ["매트 기본 소재 (Q1·Q2)", quiz.filter(r => r.fabric_type === "matte_basic")],
+        ["퍼·텍스처 소재 (Q3·Q4)", quiz.filter(r => r.fabric_type === "texture_drape")],
+        ["실제 AI 카드만 (Q2·Q3)", quiz.filter(r => r.is_ai_card === true)]
+      ];
+      document.getElementById("quizBody").innerHTML = qGroups.map(([lbl, arr]) => {
+        const acc = pct(arr.filter(r => r.is_correct).length, arr.length);
+        return `<tr><td><b>${lbl}</b></td><td>${arr.length}건</td><td><b>${acc.toFixed(1)}%</b></td><td>${(100 - acc).toFixed(1)}%</td></tr>`;
+      }).join("");
+
+      const abGroups = [
+        ["전체 4장 통합", abA, abB],
+        ["매트 기본 소재 (울코트·숏푸퍼)", abA.filter(r => r.fabric_type === "matte_basic"), abB.filter(r => r.fabric_type === "matte_basic")],
+        ["질감·드레이프 민감 소재 (부클·실크)", abA.filter(r => r.fabric_type === "texture_drape"), abB.filter(r => r.fabric_type === "texture_drape")]
+      ];
+      document.getElementById("abBody").innerHTML = abGroups.map(([lbl, ga, gb]) => {
+        const ba = pct(ga.filter(r => r.choice === "buy_trust").length, ga.length);
+        const bb = pct(gb.filter(r => r.choice === "buy_trust").length, gb.length);
+        const da = pct(ga.filter(r => r.choice === "fabric_doubt").length, ga.length);
+        const db = pct(gb.filter(r => r.choice === "fabric_doubt").length, gb.length);
+        return `<tr><td><b>${lbl}</b></td><td>${ba.toFixed(1)}% (${ga.length}건)</td><td><b>${bb.toFixed(1)}%</b> (${gb.length}건)</td><td>${da.toFixed(1)}% → <b>${db.toFixed(1)}%</b> (${(db - da >= 0 ? "+" : "")}${(db - da).toFixed(1)}%p)</td></tr>`;
+      }).join("");
+    }
+
+    function downloadCSV() {
+      if (!rows.length) return alert("수집된 데이터가 아직 없습니다.");
+      const cols = ["created_at","session_id","variant","stage","card_id","fabric_type","is_ai_card","choice","is_correct","referrer_id"];
+      const lines = [cols.join(",")].concat(rows.map(r => cols.map(c => JSON.stringify(r[c] ?? "")).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ai_model_ab_events.csv";
+      a.click();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
