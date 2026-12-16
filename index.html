@@ -3,320 +3,447 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>REAL OR AI? — 이 쇼핑몰 모델, 사람일까 AI일까?</title>
-  <meta name="description" content="40초 만에 확인하는 내 패션 AI 감별력! 실제 쇼핑몰 모델 vs AI 생성 모델 블라인드 테스트." />
-  <meta property="og:title" content="REAL OR AI? — 이 쇼핑몰 모델, 사람일까 AI일까?" />
-  <meta property="og:description" content="눈으로 봐도 구분 불가? 40초 패션 AI 감별력 테스트하고 친구와 점수 대결하기!" />
+  <title>Real or AI? — 패션 모델 블라인드 테스트</title>
+  <meta name="description" content="쇼핑몰 사진 속 패션 모델, 진짜 사람일까요 AI일까요? 블라인드 판별과 원단·핏 신뢰도 테스트." />
+  <meta property="og:title" content="Real or AI? — 패션 모델 블라인드 테스트" />
+  <meta property="og:description" content="쇼핑몰 사진 속 진짜 사람과 AI 모델, 육안으로 구분할 수 있을까요?" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FFFFFF;
-      --ink: #0A0A0A;
-      --soft: #3F3F46;
-      --muted: #71717A;
-      --line: #E4E4E7;
-      --pale: #F4F4F5;
-      --lime: #B6F500;
-      --lime-dark: #4D7C0F;
-      --danger: #DC2626;
+      --navy: #0B192C;
+      --navy-mid: #162B45;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --soft: #475569;
+      --muted: #8492A6;
+      --line: #E2E8F0;
+      --pill-border: #CBD5E1;
+      --accent: #1E3A5F;
+      --soft-blue: #EFF4FA;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh;
+      background: var(--bg); color: var(--ink); line-height: 1.58; min-height: 100vh;
     }
-    .disp { font-family: 'Montserrat', 'Noto Sans KR', sans-serif; letter-spacing: -0.03em; }
-    .container { max-width: 500px; margin: 0 auto; padding: 0 18px 72px; }
+    .serif { font-family: 'Playfair Display', 'Noto Serif KR', Georgia, serif; }
+    .container { max-width: 560px; margin: 0 auto; padding: 20px 16px 76px; }
 
-    /* Swiss Top Nav */
-    .topbar {
+    /* Executive Presentation Card Wrapper */
+    .slide-card {
+      background: var(--card); border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(11, 25, 44, 0.06);
+      overflow: hidden;
+    }
+    .slide-pad { padding: 24px 22px 26px; }
+
+    /* Running Top Header inside White Slides (Reference Template DNA) */
+    .step-header {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 0 12px; border-bottom: 2px solid var(--ink); margin-bottom: 22px;
-      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 900; letter-spacing: 0.06em;
+      padding: 15px 22px 12px; border-bottom: 1px solid var(--line);
+      font-size: 12px; color: var(--soft);
     }
-    .lime-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); margin-left: 5px; }
+    .step-header .left { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--navy); font-size: 13px; }
+    .step-header .right { font-weight: 600; color: var(--muted); }
 
-    .screen { display: none; animation: fadeIn 0.32s ease both; }
+    /* Dark Midnight Navy Hero / Cover Block (Reference Template DNA) */
+    .navy-cover {
+      background: var(--navy); color: #FFFFFF; padding: 40px 26px 36px;
+      position: relative; overflow: hidden;
+    }
+    .navy-rings {
+      position: absolute; pointer-events: none; opacity: 0.22;
+    }
+    .navy-rings.tr { top: -18px; right: -16px; width: 112px; height: 112px; }
+    .navy-rings.bl { bottom: -26px; left: -20px; width: 100px; height: 100px; }
+    .navy-kicker {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #94A3B8; margin-bottom: 10px; position: relative; z-index: 2;
+    }
+    .navy-title {
+      font-size: 32px; font-weight: 700; line-height: 1.24; letter-spacing: -0.02em;
+      position: relative; z-index: 2; margin-bottom: 10px;
+    }
+    .navy-sub {
+      font-size: 14px; color: #CBD5E1; line-height: 1.6; position: relative; z-index: 2;
+    }
+
+    /* Outline Pill Tags (Reference Template DNA) */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
+    .outline-pill {
+      padding: 6px 13px; border: 1px solid var(--pill-border); border-radius: 999px;
+      font-size: 12px; font-weight: 600; color: var(--navy); background: #FFFFFF;
+    }
+
+    /* Clean Hairline Table of Contents / Overview */
+    .toc-list { list-style: none; margin: 4px 0 22px; }
+    .toc-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+    }
+    .toc-list li:last-child { border-bottom: none; }
+    .toc-num { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--navy); margin-right: 8px; }
+    .toc-desc { color: var(--muted); font-size: 12px; }
+
+    /* Screens */
+    .screen { display: none; animation: fadeUp 0.35s ease both; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Hero Landing */
-    .overlap-wrap { line-height: 0.9; margin-bottom: 14px; }
-    .overlap-back { font-size: 56px; font-weight: 900; display: block; }
-    .overlap-front { font-size: 32px; font-weight: 900; color: #9AD800; display: block; margin-top: -16px; position: relative; z-index: 2; }
-    .hero-sub { font-size: 14.5px; color: var(--soft); margin-bottom: 18px; }
-    .preview-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px;
-    }
-    .preview-strip img {
-      width: 100%; aspect-ratio: 3/4; object-fit: cover; border: 1.5px solid var(--ink);
-      filter: grayscale(40%);
-    }
-    .stat-box {
-      display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); margin-bottom: 20px;
-    }
-    .stat-cell { padding: 14px; }
-    .stat-cell:first-child { border-right: 1.5px solid var(--ink); background: var(--ink); color: #FFF; }
-    .stat-cell .n { font-size: 26px; font-weight: 900; line-height: 1; }
-    .stat-cell:first-child .n { color: var(--lime); }
-    .stat-cell .l { font-size: 11.5px; margin-top: 5px; opacity: 0.85; font-weight: 700; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Buttons */
     .btn {
-      width: 100%; padding: 16px 18px; border: 2px solid var(--ink); background: var(--ink); color: #FFF;
-      font-size: 15.5px; font-weight: 900; cursor: pointer; transition: all 0.14s ease;
+      width: 100%; padding: 15px 18px; border: 1.5px solid var(--navy); border-radius: 6px;
+      background: var(--navy); color: #FFFFFF; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
     }
-    .btn:active { transform: scale(0.985); }
-    .btn.lime { background: var(--lime); color: var(--ink); }
-    .btn.ghost { background: #FFF; color: var(--ink); }
+    .btn:active { transform: scale(0.988); }
+    .btn:hover { background: var(--navy-mid); }
+    .btn.ghost { background: #FFFFFF; color: var(--navy); }
+    .btn.ghost:hover { background: var(--soft-blue); }
 
-    /* Progress */
-    .prog-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 900; margin-bottom: 8px; }
-    .prog-track { height: 6px; background: var(--pale); border: 1px solid var(--ink); margin-bottom: 16px; }
-    .prog-fill { height: 100%; background: var(--lime); width: 25%; transition: width 0.3s ease; }
+    /* Progress Bar */
+    .prog-wrap { padding: 14px 22px 0; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--soft); margin-bottom: 7px; }
+    .prog-track { height: 4px; background: var(--line); overflow: hidden; border-radius: 99px; }
+    .prog-fill { height: 100%; background: var(--navy); width: 16.6%; transition: width 0.3s ease; }
 
-    /* Lookbook Card */
-    .card-frame {
-      border: 2px solid var(--ink); background: #FFF; margin-bottom: 14px; position: relative;
+    /* Large High-Clarity Photo Frame */
+    .photo-stage {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; background: #F8FAFC;
+      overflow: hidden; border: 1px solid var(--line); cursor: zoom-in;
     }
-    .card-img-wrap { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--pale); overflow: hidden; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+    .photo-stage img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block;
+    }
+    .zoom-hint {
+      position: absolute; bottom: 10px; left: 10px; z-index: 3;
+      background: rgba(11, 25, 44, 0.72); color: #FFFFFF; backdrop-filter: blur(4px);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .fabric-pill {
+      position: absolute; bottom: 10px; right: 10px; z-index: 3;
+      background: rgba(255, 255, 255, 0.92); color: var(--navy); border: 1px solid var(--pill-border);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
     .ai-badge {
       position: absolute; top: 12px; left: 12px; z-index: 3;
-      background: var(--ink); color: var(--lime); border: 1.5px solid var(--lime);
-      padding: 5px 11px; font-size: 11.5px; font-weight: 900; letter-spacing: 0.03em;
-    }
-    .fabric-tag {
-      position: absolute; bottom: 10px; right: 10px; z-index: 3;
-      background: rgba(255,255,255,0.92); color: var(--ink); border: 1px solid var(--ink);
-      padding: 3px 9px; font-size: 11px; font-weight: 800;
-    }
-    .card-meta { padding: 13px 15px; border-top: 1.5px solid var(--ink); }
-    .card-brand { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .card-name { font-size: 15px; font-weight: 800; margin: 2px 0 4px; }
-    .card-price { font-size: 16px; font-weight: 900; }
-    .card-disclosure-bar {
-      margin-top: 8px; padding: 7px 10px; background: #F7FEE7; border-left: 3.5px solid var(--ink);
-      font-size: 11.5px; font-weight: 700; color: #1A2E05;
+      background: var(--navy); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28);
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(11,25,44,0.25);
     }
 
-    /* Choice Grids */
+    .item-meta { padding: 14px 2px 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .item-brand { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .item-name { font-size: 16px; font-weight: 700; color: var(--navy); margin: 3px 0 4px; }
+    .item-price { font-family: 'Playfair Display', 'Noto Sans KR', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+    .disclosure-note {
+      margin-top: 10px; padding: 9px 12px; background: var(--soft-blue);
+      border-left: 3px solid var(--navy); font-size: 12px; color: var(--navy); line-height: 1.5;
+    }
+
+    /* Choice Buttons */
     .choice-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .choice-btn {
-      padding: 15px 12px; border: 2px solid var(--ink); background: #FFF; color: var(--ink);
-      font-size: 14.5px; font-weight: 900; cursor: pointer; text-align: center;
-      transition: all 0.14s ease;
+      padding: 15px 12px; border: 1.5px solid var(--navy); border-radius: 6px;
+      background: #FFFFFF; color: var(--navy); font-size: 14.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.14s ease;
     }
-    .choice-btn:active { background: var(--lime); }
-    .choice-btn.dark { background: var(--ink); color: #FFF; }
+    .choice-btn:hover { background: var(--soft-blue); }
+    .choice-btn.navy { background: var(--navy); color: #FFFFFF; }
+    .choice-btn.navy:hover { background: var(--navy-mid); }
 
     .eval-stack { display: flex; flex-direction: column; gap: 9px; }
     .eval-btn {
-      padding: 13px 15px; border: 1.5px solid var(--ink); background: #FFF; color: var(--ink);
-      text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-      font-size: 14px; font-weight: 800;
+      padding: 13px 15px; border: 1.2px solid var(--pill-border); border-radius: 6px;
+      background: #FFFFFF; color: var(--ink); text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14px; font-weight: 700; transition: all 0.14s ease;
     }
-    .eval-btn:active { background: var(--lime); }
-    .eval-btn.buy { background: var(--ink); color: #FFF; }
-    .eval-btn span.sub { font-size: 11.5px; font-weight: 500; opacity: 0.78; }
+    .eval-btn:hover { border-color: var(--navy); background: var(--soft-blue); }
+    .eval-btn.primary { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+    .eval-btn.primary:hover { background: var(--navy-mid); }
+    .eval-btn span.sub { font-size: 11.5px; font-weight: 500; opacity: 0.72; }
 
-    /* Gate Banner */
-    .gate-box {
-      border: 2px solid var(--ink); padding: 22px 18px; background: var(--ink); color: #FFF;
-      margin-bottom: 18px;
+    /* Result Screen */
+    .big-score {
+      font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 700;
+      line-height: 1; color: #FFFFFF; margin: 6px 0 8px;
     }
-    .gate-box h2 { font-size: 22px; font-weight: 900; line-height: 1.3; margin: 8px 0 10px; }
-    .gate-box p { font-size: 13.5px; color: #D4D4D8; }
-
-    /* Result Reveal */
-    .score-hero {
-      border: 2px solid var(--ink); background: var(--ink); color: #FFF; padding: 22px 20px; margin-bottom: 20px;
+    .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 22px; }
+    .ans-card { border: 1px solid var(--line); background: #FFFFFF; overflow: hidden; }
+    .ans-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 15%; display: block; }
+    .ans-info { padding: 9px 10px; font-size: 11.5px; }
+    .ans-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-bottom: 4px;
     }
-    .score-num { font-size: 52px; font-weight: 900; line-height: 1; color: var(--lime); }
-    .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 22px; }
-    .ans-card { border: 1.5px solid var(--ink); background: #FFF; }
-    .ans-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 15%; display: block; }
-    .ans-info { padding: 8px 9px; font-size: 11.5px; }
-    .ans-pill { display: inline-block; padding: 2px 6px; font-size: 10px; font-weight: 900; margin-bottom: 3px; }
-    .ans-pill.ai { background: var(--ink); color: var(--lime); }
-    .ans-pill.real { background: var(--pale); color: var(--ink); border: 1px solid var(--ink); }
+    .ans-pill.ai { background: var(--navy); color: #FFFFFF; }
+    .ans-pill.real { background: var(--soft-blue); color: var(--navy); border: 1px solid var(--pill-border); }
 
-    .guide-box { border: 2px solid var(--ink); padding: 16px; background: var(--pale); margin-bottom: 18px; }
-    .guide-box h3 { font-size: 15px; font-weight: 900; margin-bottom: 8px; }
+    .guide-box {
+      background: var(--soft-blue); border-left: 3.5px solid var(--navy);
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    .guide-box h3 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
     .guide-box li { font-size: 12.8px; color: var(--soft); margin-bottom: 6px; margin-left: 16px; }
 
-    .ret-box { border: 2px solid var(--ink); padding: 16px; margin-bottom: 12px; background: #FFF; }
-    .ret-box h4 { font-size: 15px; font-weight: 900; margin-bottom: 5px; }
+    .ret-box {
+      border: 1px solid var(--line); padding: 16px; margin-bottom: 12px; background: #FFFFFF;
+    }
+    .ret-box h4 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     .ret-box p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+
+    /* Fullscreen Photo Zoom Lightbox */
+    .zoom-modal {
+      position: fixed; inset: 0; background: rgba(11, 25, 44, 0.92); z-index: 300;
+      display: none; align-items: center; justify-content: center; padding: 18px; flex-direction: column; gap: 12px;
+    }
+    .zoom-modal.open { display: flex; }
+    .zoom-modal img { max-width: 100%; max-height: 82vh; object-fit: contain; border: 1px solid rgba(255,255,255,0.2); }
+    .zoom-close {
+      background: #FFFFFF; color: var(--navy); border: none; border-radius: 999px;
+      padding: 8px 20px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
-      background: var(--ink); color: var(--lime); padding: 10px 16px; font-size: 12.5px; font-weight: 800;
-      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 200; white-space: nowrap;
+      background: var(--navy); color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: all 0.22s ease; z-index: 200; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .footnote { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 12px; }
+    .footnote { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 14px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="topbar">
-      <div>REAL OR AI<span class="lime-dot"></span></div>
-      <div>2026 WINTER</div>
-    </header>
 
-    <!-- SCREEN 1: LANDING -->
+    <!-- ==================== SCREEN 1: MIDNIGHT NAVY COVER + OVERVIEW ==================== -->
     <section id="scrLanding" class="screen active">
-      <div class="overlap-wrap disp">
-        <span class="overlap-back">REAL</span>
-        <span class="overlap-front">OR AI MODEL?</span>
-      </div>
-      <p class="hero-sub">
-        요즘 쇼핑몰 룩북에 급증하는 <strong>AI 패션 모델</strong>.<br/>
-        지금 화면 속 모델 중 <strong>진짜 사람</strong>을 몇 명이나 맞힐 수 있을까요?
-      </p>
-
-      <div class="preview-strip">
-        <img src="assets/cards/q1_real_matte.jpg" alt="" />
-        <img src="assets/cards/q2_ai_matte.jpg" alt="" />
-        <img src="assets/cards/q3_ai_fur.jpg" alt="" />
-        <img src="assets/cards/q4_real_fur.jpg" alt="" />
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-cell">
-          <div class="n disp">4 + 4</div>
-          <div class="l">블라인드 판별 + 원단 평가</div>
+      <div class="slide-card">
+        <div class="navy-cover">
+          <svg class="navy-rings tr" viewBox="0 0 120 120" fill="none">
+            <circle cx="52" cy="60" r="36" stroke="#FFFFFF" stroke-width="1"/>
+            <circle cx="72" cy="60" r="36" stroke="#FFFFFF" stroke-width="1"/>
+          </svg>
+          <svg class="navy-rings bl" viewBox="0 0 120 120" fill="none">
+            <circle cx="48" cy="60" r="34" stroke="#FFFFFF" stroke-width="1"/>
+            <circle cx="68" cy="60" r="34" stroke="#FFFFFF" stroke-width="1"/>
+          </svg>
+          <div class="navy-kicker">2026 WINTER FASHION RESEARCH</div>
+          <h1 class="navy-title serif">Real or AI?</h1>
+          <p class="navy-sub">
+            쇼핑몰 사진 속 패션 모델,<br/>
+            진짜 사람과 AI 모델을 육안으로 구분할 수 있을까요?
+          </p>
         </div>
-        <div class="stat-cell">
-          <div class="n disp">40초</div>
-          <div class="l">내 AI 감별력 &amp; 정답 공개</div>
+
+        <div class="slide-pad">
+          <ul class="toc-list">
+            <li>
+              <span><span class="toc-num">01</span>사람 vs AI 모델 블라인드 판별</span>
+              <span class="toc-desc">6개 사진</span>
+            </li>
+            <li>
+              <span><span class="toc-num">02</span>20대 겨울 의류 원단·핏 인상 평가</span>
+              <span class="toc-desc">4개 사진</span>
+            </li>
+            <li>
+              <span><span class="toc-num">03</span>내 감별력 점수 &amp; 정답·구별 팁 공개</span>
+              <span class="toc-desc">결과 리포트</span>
+            </li>
+          </ul>
+
+          <div class="pill-row">
+            <span class="outline-pill">블라인드 테스트</span>
+            <span class="outline-pill">화질 동일 보정</span>
+            <span class="outline-pill">사진 확대 가능</span>
+            <span class="outline-pill">익명 참여</span>
+          </div>
+
+          <button id="btnStart" class="btn">테스트 시작하기 →</button>
+          <p class="footnote">로그인·개인정보 수집 없음 · 익명 응답은 과제 연구에만 활용됩니다.</p>
         </div>
       </div>
-
-      <button id="btnStart" class="btn lime">40초 AI 모델 감별 시작하기 →</button>
-      <p class="footnote">로그인·개인정보 수집 없음 · 익명 응답은 과제 연구에만 활용됩니다.</p>
     </section>
 
-    <!-- SCREEN 2: PART 1 QUIZ (4 CARDS: REAL VS AI) -->
+    <!-- ==================== SCREEN 2: PART 1 BLIND QUIZ (6 CARDS, LARGE + ZOOM) ==================== -->
     <section id="scrQuiz" class="screen">
-      <div class="prog-row">
-        <span id="qLabel">PART 1 · 사람 vs AI 판별 (1/4)</span>
-        <span id="qPct">25%</span>
-      </div>
-      <div class="prog-track"><div id="qFill" class="prog-fill"></div></div>
-
-      <div class="card-frame">
-        <div class="card-img-wrap">
-          <img id="qImg" src="" alt="패션 룩북" />
-          <span id="qFabricTag" class="fabric-tag"></span>
+      <div class="slide-card">
+        <div class="step-header">
+          <span class="left">1. Blind Detection</span>
+          <span class="right" id="qStepText">1 / 6</span>
         </div>
-        <div class="card-meta">
-          <div id="qCat" class="card-brand"></div>
-          <div id="qTitle" class="card-name"></div>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span>사람 vs AI 모델 판별</span>
+            <span id="qPct">17%</span>
+          </div>
+          <div class="prog-track"><div id="qFill" class="prog-fill"></div></div>
         </div>
-      </div>
 
-      <div style="font-size:13.5px;font-weight:800;text-align:center;margin-bottom:10px;">이 사진 속 모델은 진짜 사람일까요, AI일까요?</div>
-      <div class="choice-2">
-        <button class="choice-btn" onclick="answerQuiz('real')">👤 진짜 사람 모델</button>
-        <button class="choice-btn dark" onclick="answerQuiz('ai')">🤖 AI 생성 모델</button>
-      </div>
-    </section>
+        <div class="slide-pad">
+          <div class="photo-stage" onclick="openZoom(document.getElementById('qImg').src)">
+            <img id="qImg" src="" alt="패션 모델 사진" />
+            <span class="zoom-hint">🔍 눌러서 확대</span>
+            <span id="qFabricTag" class="fabric-pill"></span>
+          </div>
 
-    <!-- SCREEN 3: GATE TO PART 2 (A/B TEST) -->
-    <section id="scrGate" class="screen">
-      <div class="gate-box">
-        <div style="font-size:11px;font-weight:900;color:var(--lime);letter-spacing:0.08em;">PART 1 COMPLETE</div>
-        <h2>방금 4장의 정답이<br/>계산되었습니다!</h2>
-        <p>정답과 <strong>AI 모델 구별 3가지 원단 팁</strong>을 열기 전, 마지막으로 쇼핑몰 신상 4벌의 <strong>원단·핏 신뢰도</strong>만 15초 안에 골라주세요.</p>
-      </div>
-      <button id="btnGoAB" class="btn lime">마지막 4벌 평가하고 정답 보기 →</button>
-    </section>
+          <div class="item-meta">
+            <div id="qCat" class="item-brand"></div>
+            <div id="qTitle" class="item-name"></div>
+          </div>
 
-    <!-- SCREEN 4: PART 2 A/B TEST (4 CONTROLLED AI CARDS, VARIANT A vs B) -->
-    <section id="scrAB" class="screen">
-      <div class="prog-row">
-        <span id="abLabel">PART 2 · 원단·핏 구매 평가 (1/4)</span>
-        <span id="abPct">25%</span>
-      </div>
-      <div class="prog-track"><div id="abFill" class="prog-fill"></div></div>
-
-      <div class="card-frame">
-        <div class="card-img-wrap">
-          <img id="abImg" src="" alt="신상 아우터" />
-          <span id="abAiBadge" class="ai-badge" style="display:none;">✦ AI 생성 모델 착용</span>
-          <span id="abFabricTag" class="fabric-tag"></span>
-        </div>
-        <div class="card-meta">
-          <div id="abBrand" class="card-brand"></div>
-          <div id="abName" class="card-name"></div>
-          <div id="abPrice" class="card-price"></div>
-          <div id="abDisclosure" class="card-disclosure-bar" style="display:none;">
-            안내: 본 상품 화보는 <strong>AI 가상 모델</strong>이 착용한 이미지로, 실제 원단 질감·핏과 차이가 있을 수 있습니다.
+          <div style="font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:12px;">
+            이 사진 속 모델은 진짜 사람일까요, AI일까요?
+          </div>
+          <div class="choice-2">
+            <button class="choice-btn" onclick="answerQuiz('real')">👤 진짜 사람 모델</button>
+            <button class="choice-btn navy" onclick="answerQuiz('ai')">🤖 AI 생성 모델</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">이 화보를 보고 실제로 구매를 고민한다면?</div>
-      <div class="eval-stack">
-        <button class="eval-btn buy" onclick="answerAB('buy_trust')">
-          <span>🛍️ 원단·핏 신뢰됨 · 구매 의향 있음</span>
-          <span class="sub">신뢰</span>
-        </button>
-        <button class="eval-btn" onclick="answerAB('fabric_doubt')">
-          <span>🤔 실물 원단·핏이 의심돼서 보류</span>
-          <span class="sub">원단 의심</span>
-        </button>
-        <button class="eval-btn" onclick="answerAB('pass_style')">
-          <span>✕ 내 취향 스타일이 아님 (패스)</span>
-          <span class="sub">패스</span>
-        </button>
+    <!-- ==================== SCREEN 3: TRANSITION GATE ==================== -->
+    <section id="scrGate" class="screen">
+      <div class="slide-card">
+        <div class="navy-cover">
+          <svg class="navy-rings tr" viewBox="0 0 120 120" fill="none">
+            <circle cx="52" cy="60" r="36" stroke="#FFFFFF" stroke-width="1"/>
+            <circle cx="72" cy="60" r="36" stroke="#FFFFFF" stroke-width="1"/>
+          </svg>
+          <div class="navy-kicker">STEP 01 COMPLETE</div>
+          <h2 class="navy-title serif" style="font-size:26px;">1단계 판별이 완료되었습니다</h2>
+          <p class="navy-sub">
+            선택하신 6장 모델의 실제 정체를 확인하기 전,<br/>
+            마지막으로 20대 겨울 의류 4벌의 <strong>원단·핏 인상</strong>을 평가해 주세요.
+          </p>
+        </div>
+        <div class="slide-pad">
+          <div class="pill-row" style="margin-top:0;">
+            <span class="outline-pill">마지막 4장</span>
+            <span class="outline-pill">20대 겨울 아우터·니트</span>
+            <span class="outline-pill">완료 즉시 정답 공개</span>
+          </div>
+          <button id="btnGoAB" class="btn">마지막 4벌 평가하고 결과 보기 →</button>
+        </div>
       </div>
     </section>
 
-    <!-- SCREEN 5: RESULT + ANSWER REVEAL + RETENTION -->
+    <!-- ==================== SCREEN 4: PART 2 A/B EVALUATION (4 TRENDY 20s LOOKS) ==================== -->
+    <section id="scrAB" class="screen">
+      <div class="slide-card">
+        <div class="step-header">
+          <span class="left">2. Fabric &amp; Fit Trust</span>
+          <span class="right" id="abStepText">1 / 4</span>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <span>원단·핏 신뢰도 평가</span>
+            <span id="abPct">25%</span>
+          </div>
+          <div class="prog-track"><div id="abFill" class="prog-fill"></div></div>
+        </div>
+
+        <div class="slide-pad">
+          <div class="photo-stage" onclick="openZoom(document.getElementById('abImg').src)">
+            <img id="abImg" src="" alt="겨울 의류 사진" />
+            <span id="abAiBadge" class="ai-badge" style="display:none;">✦ AI 생성 모델 착용</span>
+            <span class="zoom-hint">🔍 눌러서 확대</span>
+            <span id="abFabricTag" class="fabric-pill"></span>
+          </div>
+
+          <div class="item-meta">
+            <div id="abBrand" class="item-brand"></div>
+            <div id="abName" class="item-name"></div>
+            <div id="abPrice" class="item-price"></div>
+            <div id="abDisclosure" class="disclosure-note" style="display:none;">
+              안내: 본 상품 사진은 <strong>AI 가상 모델</strong>이 착용한 이미지로, 실제 원단 질감·핏과 차이가 있을 수 있습니다.
+            </div>
+          </div>
+
+          <div style="font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:10px;">
+            이 사진을 보고 실제로 구매를 고민한다면?
+          </div>
+          <div class="eval-stack">
+            <button class="eval-btn primary" onclick="answerAB('buy_trust')">
+              <span>🛍️ 원단·핏 신뢰됨 · 구매 의향 있음</span>
+              <span class="sub">신뢰</span>
+            </button>
+            <button class="eval-btn" onclick="answerAB('fabric_doubt')">
+              <span>🤔 실물 원단·핏이 의심돼서 보류</span>
+              <span class="sub">원단 의심</span>
+            </button>
+            <button class="eval-btn" onclick="answerAB('pass_style')">
+              <span>✕ 내 취향 스타일이 아님 (패스)</span>
+              <span class="sub">패스</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: RESULT + 6-CARD ANSWER REVEAL + RETENTION ==================== -->
     <section id="scrResult" class="screen">
-      <div class="score-hero">
-        <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:#A1A1AA;margin-bottom:6px;">AI DETECTION SCORE</div>
-        <div class="score-num disp"><span id="resScorePct">0</span>%</div>
-        <div id="resRankTitle" style="font-size:18px;font-weight:900;margin:6px 0 8px;"></div>
-        <div id="resRankDesc" style="font-size:13px;color:#D4D4D8;"></div>
-      </div>
+      <div class="slide-card">
+        <div class="navy-cover">
+          <svg class="navy-rings tr" viewBox="0 0 120 120" fill="none">
+            <circle cx="52" cy="60" r="36" stroke="#FFFFFF" stroke-width="1"/>
+            <circle cx="72" cy="60" r="36" stroke="#FFFFFF" stroke-width="1"/>
+          </svg>
+          <div class="navy-kicker">DETECTION RESULT REPORT</div>
+          <div class="big-score"><span id="resScorePct">0</span>%</div>
+          <div id="resRankTitle" style="font-size:18px;font-weight:700;margin-bottom:6px;position:relative;z-index:2;"></div>
+          <div id="resRankDesc" class="navy-sub"></div>
+        </div>
 
-      <h3 style="font-size:16px;font-weight:900;border-bottom:2px solid var(--ink);padding-bottom:6px;">PART 1 정답 공개 (사람 vs AI)</h3>
-      <div id="answerGrid" class="answer-grid"></div>
+        <div class="slide-pad">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--navy);padding-bottom:8px;">
+            <h3 class="serif" style="font-size:17px;color:var(--navy);">1단계 정답 공개 (6장)</h3>
+            <span id="resCorrectRatio" style="font-size:12px;font-weight:700;color:var(--muted);"></span>
+          </div>
+          <div id="answerGrid" class="answer-grid"></div>
 
-      <div class="guide-box">
-        <h3>🧵 쇼핑몰 AI 모델 구별 3가지 원단 포인트</h3>
-        <ul>
-          <li><strong>매트 기본 코트·패딩:</strong> 광택이 적어 육안 판별이 가장 어렵고 착시율이 높음.</li>
-          <li><strong>퍼·부클·시어링 소재:</strong> AI는 털 결이 지나치게 균일하거나 배경 경계가 미세하게 뭉개지는 경향.</li>
-          <li><strong>실크·새틴 드레이프:</strong> 중력에 따른 자연스러운 비대칭 주름보다 매끄러운 이상적 광택을 과장.</li>
-        </ul>
-      </div>
+          <div class="guide-box">
+            <h3>🧵 쇼핑몰 AI 모델 구별 3가지 원단 포인트</h3>
+            <ul>
+              <li><strong>매트 기본 코트·패딩:</strong> 광택이 적어 육안 판별이 가장 어렵고 착시율이 높음.</li>
+              <li><strong>퍼·스웨이드·시어링:</strong> AI는 털 결이 지나치게 균일하거나 배경 경계가 미세하게 뭉개지는 경향.</li>
+              <li><strong>모헤어·헤어리 니트:</strong> 빛을 받는 잔털의 불규칙한 산란보다 매끄러운 질감으로 표현되는 경우 다수.</li>
+            </ul>
+          </div>
 
-      <div class="ret-box">
-        <h4>① 친구에게 공유하고 AI 감별력 대결하기</h4>
-        <p>내 전용 링크로 친구를 초대해 누가 더 잘 맞히는지 비교해 보세요.</p>
-        <button id="btnShare" class="btn lime">🔗 내 결과 공유하고 친구 도전시키기</button>
-      </div>
+          <div class="ret-box">
+            <h4>① 친구에게 공유하고 AI 감별력 대결하기</h4>
+            <p>내 전용 링크로 친구를 초대해 누가 더 잘 맞히는지 비교해 보세요.</p>
+            <button id="btnShare" class="btn">🔗 내 결과 공유하고 친구 도전시키기</button>
+          </div>
 
-      <div class="ret-box">
-        <h4>② 100% 실사 룩북 검증 리스트 알림</h4>
-        <p>AI 모델 없이 실제 원단 접사·착용컷만 제공하는 겨울 브랜드 리스트를 받아보세요.</p>
-        <button id="btnAlert" class="btn ghost">🔔 실사 룩북 검증 리스트 알림 예약</button>
+          <div class="ret-box" style="margin-bottom:0;">
+            <h4>② 100% 실사 룩북 검증 리스트 알림</h4>
+            <p>AI 모델 없이 실제 원단 접사·착용 사진만 제공하는 20대 겨울 브랜드 리스트를 받아보세요.</p>
+            <button id="btnAlert" class="btn ghost">🔔 실사 룩북 검증 리스트 알림 예약</button>
+          </div>
+        </div>
       </div>
     </section>
+
+  </div>
+
+  <!-- FULLSCREEN ZOOM MODAL -->
+  <div id="zoomModal" class="zoom-modal" onclick="closeZoom()">
+    <img id="zoomImg" src="" alt="확대 사진" />
+    <button class="zoom-close" onclick="closeZoom()">닫기 ✕</button>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
     // =========================================================================
-    // SUPABASE FREE TIER CONFIG ($0) — New dedicated table: public.ai_model_events
+    // SUPABASE FREE TIER CONFIG ($0) — public.ai_model_events
     // =========================================================================
     const SUPABASE_URL = "https://btufyhnkidxrkfddhkxr.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_lIyzkmnmdsTiq2v6O_bxQA_kDnrvZqx";
@@ -326,34 +453,35 @@
     const forcedVariant = params.get("variant");
 
     function getSessionId() {
-      let s = localStorage.getItem("rai_session_id");
+      let s = localStorage.getItem("rai_v2_session_id");
       if (!s) {
-        s = "rai_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-        localStorage.setItem("rai_session_id", s);
+        s = "rai2_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        localStorage.setItem("rai_v2_session_id", s);
       }
       return s;
     }
 
     function getVariant() {
       if (forcedVariant === "A" || forcedVariant === "B") return forcedVariant;
-      let v = localStorage.getItem("rai_ab_variant");
+      let v = localStorage.getItem("rai_v2_ab_variant");
       if (v !== "A" && v !== "B") {
         v = Math.random() < 0.5 ? "A" : "B";
-        localStorage.setItem("rai_ab_variant", v);
+        localStorage.setItem("rai_v2_ab_variant", v);
       }
       return v;
     }
 
     const SESSION_ID = getSessionId();
     const VARIANT = getVariant();
-    const sentSet = new Set(JSON.parse(localStorage.getItem("rai_sent_dedup") || "[]"));
+    const sentSet = new Set(JSON.parse(localStorage.getItem("rai_v2_sent_dedup") || "[]"));
+    let zoomedCurrentCard = false;
 
     async function logEvent(stage, extra = {}) {
       const cardId = extra.card_id || "__none__";
       const key = `${stage}::${cardId}`;
       if (sentSet.has(key)) return;
       sentSet.add(key);
-      localStorage.setItem("rai_sent_dedup", JSON.stringify([...sentSet]));
+      localStorage.setItem("rai_v2_sent_dedup", JSON.stringify([...sentSet]));
 
       const payload = {
         session_id: SESSION_ID,
@@ -368,9 +496,9 @@
         meta: extra.meta || {}
       };
 
-      const local = JSON.parse(localStorage.getItem("rai_local_events") || "[]");
+      const local = JSON.parse(localStorage.getItem("rai_v2_local_events") || "[]");
       local.push({ ...payload, created_at: new Date().toISOString() });
-      localStorage.setItem("rai_local_events", JSON.stringify(local));
+      localStorage.setItem("rai_v2_local_events", JSON.stringify(local));
 
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/ai_model_events`, {
@@ -388,51 +516,62 @@
     }
 
     // =========================================================================
-    // DATA: 4 PART-1 QUIZ CARDS (2 REAL + 2 AI) & 4 PART-2 CONTROLLED A/B CARDS
+    // PART 1: 6 QUALITY-MATCHED CARDS (3 REAL HUMAN + 3 AI GENERATED)
+    // PART 2: 4 TRENDY 20s WINTER LOOKS (2 MATTE BASIC + 2 TEXTURE SENSITIVE)
     // =========================================================================
     const QUIZ_CARDS = [
       {
         id: "Q1", img: "assets/cards/q1_real_matte.jpg", isAI: false,
-        fabricType: "matte_basic", fabricLabel: "매트 나일론/다운",
-        cat: "LOOKBOOK 01", title: "매트 블랙 에센셜 다운 자켓"
+        fabricType: "matte_basic", fabricLabel: "매트 나일론 다운",
+        cat: "LOOK 01", title: "매트 블랙 에센셜 다운 자켓"
       },
       {
         id: "Q2", img: "assets/cards/q2_ai_matte.jpg", isAI: true,
         fabricType: "matte_basic", fabricLabel: "매트 울 혼방",
-        cat: "LOOKBOOK 02", title: "차콜 미니멀 울 하프 코트"
+        cat: "LOOK 02", title: "차콜 미니멀 울 하프 코트"
       },
       {
         id: "Q3", img: "assets/cards/q3_ai_fur.jpg", isAI: true,
         fabricType: "texture_drape", fabricLabel: "컬리 시어링 퍼",
-        cat: "LOOKBOOK 03", title: "모카 브라운 하이넥 시어링 자켓"
+        cat: "LOOK 03", title: "모카 브라운 하이넥 시어링 자켓"
       },
       {
         id: "Q4", img: "assets/cards/q4_real_fur.jpg", isAI: false,
         fabricType: "texture_drape", fabricLabel: "컬리 에코 퍼",
-        cat: "LOOKBOOK 04", title: "버터 크림 하이넥 하프 퍼 자켓"
+        cat: "LOOK 04", title: "버터 크림 하이넥 하프 퍼 자켓"
+      },
+      {
+        id: "Q5", img: "assets/cards/q5_ai_duffle.jpg", isAI: true,
+        fabricType: "matte_basic", fabricLabel: "울 더플 코트",
+        cat: "LOOK 05", title: "네이비 차콜 더플 토글 하프 코트"
+      },
+      {
+        id: "Q6", img: "assets/cards/q6_real_coat.jpg", isAI: false,
+        fabricType: "matte_basic", fabricLabel: "울 혼방 코트",
+        cat: "LOOK 06", title: "차콜 어테쳐블 후드 싱글 코트"
       }
     ];
 
     const AB_CARDS = [
       {
-        id: "AB1", img: "assets/cards/ab1_matte_coat.jpg", isAI: true,
-        fabricType: "matte_basic", fabricLabel: "매트 울/캐시미어",
-        brand: "ATELIER MINIMAL", name: "매트 블랙 더블 울 롱코트", price: "189,000원"
+        id: "AB1", img: "assets/cards/ab1_20s_hood_coat.jpg", isAI: true,
+        fabricType: "matte_basic", fabricLabel: "매트 울 혼방",
+        brand: "DAILY ARCHIVE", name: "오버핏 차콜 후드 울 하프코트", price: "169,000원"
       },
       {
-        id: "AB2", img: "assets/cards/ab2_matte_puffer.jpg", isAI: true,
+        id: "AB2", img: "assets/cards/ab2_20s_puffer.jpg", isAI: true,
         fabricType: "matte_basic", fabricLabel: "매트 나일론 다운",
         brand: "STUDIO MONO", name: "슬레이트 블랙 베이직 숏푸퍼", price: "119,000원"
       },
       {
-        id: "AB3", img: "assets/cards/ab3_tex_boucle.jpg", isAI: true,
-        fabricType: "texture_drape", fabricLabel: "부클 트위드 조직",
-        brand: "MAISON TEXTURE", name: "아이보리 부클 트위드 숏자켓", price: "164,000원"
+        id: "AB3", img: "assets/cards/ab3_20s_mustang.jpg", isAI: true,
+        fabricType: "texture_drape", fabricLabel: "스웨이드 · 시어링",
+        brand: "CAMPUS STUDIO", name: "초코 브라운 크롭 스웨이드 무스탕", price: "178,000원"
       },
       {
-        id: "AB4", img: "assets/cards/ab4_tex_silk.jpg", isAI: true,
-        fabricType: "texture_drape", fabricLabel: "실크 새틴 드레이프",
-        brand: "DRAPE ARCHIVE", name: "샴페인 실크 드레이프 블라우스 셋업", price: "148,000원"
+        id: "AB4", img: "assets/cards/ab4_20s_mohair.jpg", isAI: true,
+        fabricType: "texture_drape", fabricLabel: "헤어리 모헤어 니트",
+        brand: "SOFT LAYER", name: "버터 아이보리 브러시드 모헤어 가디건", price: "89,000원"
       }
     ];
 
@@ -446,6 +585,15 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function openZoom(src) {
+      zoomedCurrentCard = true;
+      document.getElementById("zoomImg").src = src;
+      document.getElementById("zoomModal").classList.add("open");
+    }
+    function closeZoom() {
+      document.getElementById("zoomModal").classList.remove("open");
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -454,8 +602,9 @@
     }
 
     function renderQuizCard() {
+      zoomedCurrentCard = false;
       const c = QUIZ_CARDS[qIdx];
-      document.getElementById("qLabel").textContent = `PART 1 · 사람 vs AI 판별 (${qIdx + 1}/${QUIZ_CARDS.length})`;
+      document.getElementById("qStepText").textContent = `${qIdx + 1} / ${QUIZ_CARDS.length}`;
       const pct = Math.round(((qIdx + 1) / QUIZ_CARDS.length) * 100);
       document.getElementById("qPct").textContent = `${pct}%`;
       document.getElementById("qFill").style.width = `${pct}%`;
@@ -474,7 +623,8 @@
         fabric_type: c.fabricType,
         is_ai_card: c.isAI,
         choice: guess,
-        is_correct: correct
+        is_correct: correct,
+        meta: { zoomed: zoomedCurrentCard }
       });
       if (qIdx < QUIZ_CARDS.length - 1) {
         qIdx++;
@@ -485,8 +635,9 @@
     }
 
     function renderABCard() {
+      zoomedCurrentCard = false;
       const c = AB_CARDS[abIdx];
-      document.getElementById("abLabel").textContent = `PART 2 · 원단·핏 구매 평가 (${abIdx + 1}/${AB_CARDS.length})`;
+      document.getElementById("abStepText").textContent = `${abIdx + 1} / ${AB_CARDS.length}`;
       const pct = Math.round(((abIdx + 1) / AB_CARDS.length) * 100);
       document.getElementById("abPct").textContent = `${pct}%`;
       document.getElementById("abFill").style.width = `${pct}%`;
@@ -496,7 +647,6 @@
       document.getElementById("abName").textContent = c.name;
       document.getElementById("abPrice").textContent = c.price;
 
-      // CORE A/B TREATMENT: Variant B transparently discloses AI generated model
       const showAI = (VARIANT === "B");
       document.getElementById("abAiBadge").style.display = showAI ? "inline-block" : "none";
       document.getElementById("abDisclosure").style.display = showAI ? "block" : "none";
@@ -508,7 +658,8 @@
         card_id: c.id,
         fabric_type: c.fabricType,
         is_ai_card: true,
-        choice: choice
+        choice: choice,
+        meta: { zoomed: zoomedCurrentCard }
       });
       if (abIdx < AB_CARDS.length - 1) {
         abIdx++;
@@ -522,20 +673,21 @@
       const correctCnt = quizResults.filter(r => r.correct).length;
       const scorePct = Math.round((correctCnt / QUIZ_CARDS.length) * 100);
       document.getElementById("resScorePct").textContent = scorePct;
+      document.getElementById("resCorrectRatio").textContent = `${QUIZ_CARDS.length}장 중 ${correctCnt}장 정답`;
 
       let title, desc;
       if (scorePct === 100) {
-        title = "LV.99 인간 매의 눈 감별사";
-        desc = "4장 모두 정확히 맞혔습니다! 원단 질감과 빛 반사의 미세한 차이까지 읽어내는 상위 10% 감각이에요.";
-      } else if (scorePct >= 75) {
+        title = "완벽한 매의 눈 감별사";
+        desc = "6장 모두 정확히 맞혔습니다! 원단 질감과 빛 반사의 미세한 차이까지 읽어내는 상위 감각입니다.";
+      } else if (scorePct >= 67) {
         title = "날카로운 패션 AI 탐정";
-        desc = "대부분의 AI 모델을 간파했지만, 매트한 기본 소재나 자연광 화보에서는 살짝 헷갈릴 수 있는 수준입니다.";
+        desc = "대부분의 AI 모델을 간파했지만, 매트한 기본 소재나 자연광 사진에서는 충분히 헷갈릴 수 있는 수준입니다.";
       } else if (scorePct >= 50) {
         title = "반반 확률의 쇼핑몰 소비자";
-        desc = "이제는 AI 모델과 실제 모델을 육안으로 구별하기 정말 어려운 시대! 상세 원단 컷 확인이 필수입니다.";
+        desc = "이제는 AI 모델과 실제 모델을 육안으로 구별하기 매우 어려운 시대! 상세 원단 컷 확인이 필수입니다.";
       } else {
-        title = "AI 화보에 완벽히 속은 순수 소비자";
-        desc = "AI 패션 모델의 퀄리티가 이미 실사 수준에 도달했습니다. 구매 전 원단 접사와 실착 리뷰 확인이 꼭 필요해요!";
+        title = "AI 사진에 완벽히 속은 순수 소비자";
+        desc = "AI 패션 모델의 퀄리티가 이미 실사 수준에 도달했습니다. 구매 전 원단 접사와 실착 리뷰 확인이 꼭 필요해요.";
       }
       document.getElementById("resRankTitle").textContent = title;
       document.getElementById("resRankDesc").textContent = desc;
@@ -543,10 +695,10 @@
       const grid = document.getElementById("answerGrid");
       grid.innerHTML = quizResults.map(r => `
         <div class="ans-card">
-          <img src="${r.card.img}" alt="" />
+          <img src="${r.card.img}" alt="" onclick="openZoom('${r.card.img}')" style="cursor:zoom-in;" />
           <div class="ans-info">
             <span class="ans-pill ${r.card.isAI ? "ai" : "real"}">${r.card.isAI ? "🤖 AI 모델" : "👤 진짜 사람"}</span>
-            <div style="font-weight:800;">${r.correct ? "✅ 정답!" : "❌ 오답"}</div>
+            <div style="font-weight:700;color:var(--navy);">${r.correct ? "✅ 정답" : "❌ 오답"}</div>
             <div style="color:var(--muted);font-size:10.5px;">${r.card.fabricLabel}</div>
           </div>
         </div>
@@ -570,10 +722,10 @@
 
     document.getElementById("btnShare").onclick = async () => {
       const url = `${window.location.origin}${window.location.pathname}?ref=${SESSION_ID}`;
-      const txt = `이 쇼핑몰 모델, 사람일까 AI일까? 내 감별력 점수는 ${document.getElementById("resScorePct").textContent}%! 너도 40초 테스트해봐 👉 ${url}`;
+      const txt = `이 쇼핑몰 모델, 사람일까 AI일까? 내 감별력 점수는 ${document.getElementById("resScorePct").textContent}%! 너도 테스트해봐 👉 ${url}`;
       logEvent("retention", { card_id: "share_challenge", choice: "share" });
       if (navigator.share) {
-        try { await navigator.share({ title: "REAL OR AI? 패션 모델 테스트", text: txt, url }); showToast("🔗 공유 완료!"); return; } catch (_) {}
+        try { await navigator.share({ title: "Real or AI? 패션 모델 테스트", text: txt, url }); showToast("🔗 공유 완료!"); return; } catch (_) {}
       }
       try { await navigator.clipboard.writeText(txt); showToast("🔗 도전 링크 복사 완료!"); } catch (_) { showToast("🔗 링크가 준비되었습니다!"); }
     };
@@ -581,9 +733,9 @@
     document.getElementById("btnAlert").onclick = () => {
       logEvent("retention", { card_id: "real_lookbook_alert", choice: "alert" });
       const b = document.getElementById("btnAlert");
-      b.textContent = "✅ 실사 룩북 검증 리스트 알림 예약 완료!";
-      b.style.background = "#0A0A0A";
-      b.style.color = "#B6F500";
+      b.textContent = "✅ 실사 룩북 검증 리스트 알림 예약 완료";
+      b.style.background = "#0B192C";
+      b.style.color = "#FFFFFF";
       showToast("🔔 알림 예약이 완료되었습니다!");
     };
 

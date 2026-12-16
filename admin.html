@@ -92,10 +92,10 @@
       `;
 
       const qGroups = [
-        ["전체 (4장 통합)", quiz],
-        ["매트 기본 소재 (Q1·Q2)", quiz.filter(r => r.fabric_type === "matte_basic")],
+        ["전체 (6장 통합)", quiz],
+        ["매트 기본 소재 (Q1·Q2·Q5·Q6)", quiz.filter(r => r.fabric_type === "matte_basic")],
         ["퍼·텍스처 소재 (Q3·Q4)", quiz.filter(r => r.fabric_type === "texture_drape")],
-        ["실제 AI 카드만 (Q2·Q3)", quiz.filter(r => r.is_ai_card === true)]
+        ["실제 AI 카드만 (Q2·Q3·Q5)", quiz.filter(r => r.is_ai_card === true)]
       ];
       document.getElementById("quizBody").innerHTML = qGroups.map(([lbl, arr]) => {
         const acc = pct(arr.filter(r => r.is_correct).length, arr.length);
@@ -104,8 +104,8 @@
 
       const abGroups = [
         ["전체 4장 통합", abA, abB],
-        ["매트 기본 소재 (울코트·숏푸퍼)", abA.filter(r => r.fabric_type === "matte_basic"), abB.filter(r => r.fabric_type === "matte_basic")],
-        ["질감·드레이프 민감 소재 (부클·실크)", abA.filter(r => r.fabric_type === "texture_drape"), abB.filter(r => r.fabric_type === "texture_drape")]
+        ["매트 기본 소재 (후드 하프코트·숏푸퍼)", abA.filter(r => r.fabric_type === "matte_basic"), abB.filter(r => r.fabric_type === "matte_basic")],
+        ["질감 민감 소재 (스웨이드 무스탕·모헤어 니트)", abA.filter(r => r.fabric_type === "texture_drape"), abB.filter(r => r.fabric_type === "texture_drape")]
       ];
       document.getElementById("abBody").innerHTML = abGroups.map(([lbl, ga, gb]) => {
         const ba = pct(ga.filter(r => r.choice === "buy_trust").length, ga.length);
